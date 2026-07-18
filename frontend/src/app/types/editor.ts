@@ -63,7 +63,7 @@ export interface Template {
   accentColor: string;
   pageSize?: PageSize;
   elements: CanvasElement[];
-  sector?: 'healthcare' | 'it' | 'Education & Research' | 'Finance & FinTech' | 'Manufacturing & Industrial' | 'Energy & Environment' | 'Agriculture & Food Systems' | 'Retail & Consumer Goods';
+  sector?: 'healthcare' | 'it' | 'Education & Research' | 'Finance & FinTech' | 'Manufacturing & Industrial' | 'Energy & Environment' | 'Agriculture & Food Systems' | 'Retail & Consumer Goods' | 'Telecommunications & Networking' | 'Transportation & Logistics' | 'Construction & Real Estate' | 'Business & Professional Services' | 'Government & Public Sector' | 'Hospitality & Tourism';
   domain?: string;
   jobRole?: string;
   level?: string;

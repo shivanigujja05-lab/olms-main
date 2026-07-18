@@ -95,6 +95,57 @@ describe('Template registry', () => {
       expect(template.elements.some(el => el.type === 'text' && el.content === 'Uptoskills')).toBe(true);
     }
   });
+
+  test('includes government & public sector templates for each domain with Uptoskills branding', () => {
+    const governmentTemplates = TEMPLATES.filter(t => t.sector === 'Government & Public Sector');
+
+    expect(governmentTemplates.length).toBeGreaterThanOrEqual(2);
+    expect(governmentTemplates.map(t => t.domain)).toEqual(expect.arrayContaining([
+      'Public Administration & Policy',
+      'Public Safety',
+    ]));
+
+    for (const template of governmentTemplates) {
+      expect(template.jobRole).toBeTruthy();
+      expect(template.description).toContain('Uptoskills');
+      expect(template.elements.some(el => el.type === 'text' && el.content === 'Uptoskills')).toBe(true);
+    }
+  });
+
+  test('includes hospitality & tourism templates for each domain with Uptoskills branding', () => {
+    const hospitalityTemplates = TEMPLATES.filter(t => t.sector === 'Hospitality & Tourism');
+
+    expect(hospitalityTemplates.length).toBeGreaterThanOrEqual(2);
+    expect(hospitalityTemplates.map(t => t.domain)).toEqual(expect.arrayContaining([
+      'Hotels & Guest Relations',
+      'Food Services & Travel',
+    ]));
+
+    for (const template of hospitalityTemplates) {
+      expect(template.jobRole).toBeTruthy();
+      expect(template.description).toContain('Uptoskills');
+      expect(template.elements.some(el => el.type === 'text' && el.content === 'Uptoskills')).toBe(true);
+    }
+  });
+
+  test('includes business & professional services templates for each domain with Uptoskills branding', () => {
+    const businessTemplates = TEMPLATES.filter(t => t.sector === 'Business & Professional Services');
+
+    expect(businessTemplates.length).toBeGreaterThanOrEqual(5);
+    expect(businessTemplates.map(t => t.domain)).toEqual(expect.arrayContaining([
+      'Consulting & Operations',
+      'Human Resources & Administration',
+      'Legal',
+      'Sales & Business Development',
+      'Customer Success & Support',
+    ]));
+
+    for (const template of businessTemplates) {
+      expect(template.jobRole).toBeTruthy();
+      expect(template.description).toContain('Uptoskills');
+      expect(template.elements.some(el => el.type === 'text' && el.content === 'Uptoskills')).toBe(true);
+    }
+  });
 });
 
 // ── History / undo logic ──────────────────────────────────────────────────
